@@ -5,10 +5,8 @@ lib="/usr/libexec/indi"
 
 # Get the value of given variable from .env file
 get_env() {
-  if [[ "${GH_TOKEN:-}" == "" ]]; then
-    if [[ -f .env ]]; then
-      export GH_TOKEN=$(grep "^$1=" ".env" | cut -d '=' -f 2- | sed 's/^"//; s/"$//')
-    fi
+  if [[ -f .env ]]; then
+    grep "^$1=" ".env" | cut -d '=' -f 2- | sed 's/^"//; s/"$//'
   fi
 }
 
