@@ -1,13 +1,30 @@
 #!/bin/bash
 
-# Shortcuts
-repo="indi-engine/cli-bin"
+# Shortcut
 lib="/usr/libexec/indi"
 
-# If no lib binary downloaded - download
+# Get the value of given variable from .env file
+get_env() {
+  if [[ "${GH_TOKEN:-}" == "" ]]; then
+    if [[ -f .env ]]; then
+      export GH_TOKEN=(grep "^$1=" ".env" | cut -d '=' -f 2- | sed 's/^"//; s/"$//')
+    fi
+  fi
+}
+
+# If no cli binary yet downloaded
 if [[ ! -f "$lib" ]]; then
+
+  # Setup libexec dir
   install -d -m 0755 "$(dirname "$lib")"
-  gh release download latest --repo "$repo" --clobber -O "$lib"
+
+  # Setup GH_TOKEN required by gh
+  if [[ "${GH_TOKEN:-}" == "" ]]; then
+    export GH_TOKEN="$(get_env "GH_TOKEN_CLIBIN_RO")"
+  fi
+
+  # Download
+  gh release download latest --repo "indi-engine/cli-bin" --clobber -O "$lib"
 fi
 
 # If still not downloaded - exit
