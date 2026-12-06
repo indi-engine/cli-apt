@@ -7,7 +7,7 @@ lib="/usr/libexec/indi"
 get_env() {
   if [[ "${GH_TOKEN:-}" == "" ]]; then
     if [[ -f .env ]]; then
-      export GH_TOKEN=(grep "^$1=" ".env" | cut -d '=' -f 2- | sed 's/^"//; s/"$//')
+      export GH_TOKEN=$(grep "^$1=" ".env" | cut -d '=' -f 2- | sed 's/^"//; s/"$//')
     fi
   fi
 }
