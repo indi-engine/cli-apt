@@ -27,7 +27,7 @@ if [[ ! -f "$lib" ]]; then
   fi
 
   # Download backup/restore CLI core binary
-  msg="Access token validated. Downloading the backup/restore CLI core..."; echo -e "\n$msg";
+  msg="Downloading the backup/restore CLI core..."; echo -e "\n$msg";
   gh release download latest --repo "indi-engine/cli-bin" --clobber -O "$lib"
   clear_last_lines; echo "$msg Done"
 fi
