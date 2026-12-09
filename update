@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# Build
+./packaging/build.sh 0.0.0 all
+
+# Update binary in target Docker Compose project's wrapper-container
+docker cp build/indi_0.0.0_all.deb $1-wrapper-1:/tmp/indi-local.deb
+docker exec $1-wrapper-1 dpkg -i /tmp/indi-local.deb

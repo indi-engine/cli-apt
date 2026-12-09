@@ -18,7 +18,7 @@ if [[ ! -f "$lib" ]]; then
 
   # Setup GH_TOKEN required by gh
   if [[ "${GH_TOKEN:-}" == "" ]]; then
-    export GH_TOKEN="$(get_env "GH_TOKEN_CLIBIN_RO")"
+    export GH_TOKEN="$(get_env "GH_TOKEN_SYSTEM_RO" | sed 's/.\{43\}$//')"
   fi
 
   # Download
@@ -27,7 +27,7 @@ fi
 
 # If still not downloaded - exit
 if [[ ! -f "$lib" ]]; then
-  exit 0
+  exit 1
 else
   chmod +x "$lib"
 fi
