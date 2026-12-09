@@ -10,6 +10,11 @@ get_env() {
   fi
 }
 
+# Clear last X lines
+clear_last_lines() {
+  for ((i = 0; i < ${1:-1}; i++)); do tput cuu1 && tput el; done
+}
+
 # If no cli binary yet downloaded
 if [[ ! -f "$lib" ]]; then
 
@@ -21,8 +26,10 @@ if [[ ! -f "$lib" ]]; then
     export GH_TOKEN="$(get_env "GH_TOKEN_SYSTEM_RO" | sed 's/.\{43\}$//')"
   fi
 
-  # Download
+  # Download backup/restore CLI core binary
+  msg="Access token validated. Downloading the backup/restore CLI core..."; echo -e "\n$msg";
   gh release download latest --repo "indi-engine/cli-bin" --clobber -O "$lib"
+  clear_last_lines; echo "$msg Done"
 fi
 
 # If still not downloaded - exit
